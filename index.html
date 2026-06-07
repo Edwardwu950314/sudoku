@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>數獨遊戲</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  <main>
+    <h1>數獨（Sudoku）</h1>
+    <div class="controls">
+      <label>難度:
+        <select id="difficulty">
+          <option value="easy">簡單</option>
+          <option value="medium" selected>中等</option>
+          <option value="hard">困難</option>
+        </select>
+      </label>
+      <button id="new">新題</button>
+      <button id="pause">暫停</button>
+      <button id="modeToggle">切換至筆記模式</button>
+      <button id="solve">提示</button>
+      <button id="clear">清除</button>
+      <button id="undo">復原</button>
+    </div>
+
+    <div class="hud" aria-label="遊戲資訊">
+      <div class="status-pill">計時：<span id="timer">00:00</span></div>
+      <div class="status-pill"><span class="heart-label" aria-label="生命">&#10084;</span> <span id="lives">3</span></div>
+      <div class="status-pill">提示使用次數：<span id="hints">0</span></div>
+    </div>
+
+    <div id="gameArea">
+      <div id="sudokuWrap">
+        <div id="sudoku"></div>
+      </div>
+
+      <div id="pauseScreen" class="pause-screen" hidden>
+        <div class="pause-card">
+          <div class="pause-title">遊戲已暫停</div>
+          <p>按下「開始」繼續遊戲。</p>
+        </div>
+      </div>
+
+      <div id="numpad" class="numpad" aria-label="數字按鍵">
+        <button class="num-btn" data-num="1">1</button>
+        <button class="num-btn" data-num="2">2</button>
+        <button class="num-btn" data-num="3">3</button>
+        <button class="num-btn" data-num="4">4</button>
+        <button class="num-btn" data-num="5">5</button>
+        <button class="num-btn" data-num="6">6</button>
+        <button class="num-btn" data-num="7">7</button>
+        <button class="num-btn" data-num="8">8</button>
+        <button class="num-btn" data-num="9">9</button>
+      </div>
+    </div>
+    <br>
+    <p class="hint">數獨是一款經典的邏輯推理遊戲<br>遊戲的目標是在9*9的方格中填入1~9的數字，使每行、每列及每個九宮格內的數字都不重複</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
